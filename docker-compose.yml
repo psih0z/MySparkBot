@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  grafana-bot:
+    build: .
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - GRAFANA_SERVICE_TOKEN=${GRAFANA_SERVICE_TOKEN}
+      - TELEGRAM_ALLOWED_USER_ID=${TELEGRAM_ALLOWED_USER_ID}
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - ./.env:/app/.env:ro
+    networks:
+      - grafana-network
+    restart: unless-stopped
+
+networks:
+  grafana-network:
+    external: true
